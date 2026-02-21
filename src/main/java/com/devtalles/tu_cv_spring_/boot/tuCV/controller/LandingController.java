@@ -17,6 +17,11 @@ public class LandingController {
 
     private final CvInitializationService cvInitializationService;
 
+    @GetMapping("/")
+    public String redirectToFrom() {
+        return "redirect:/cv-form";
+    }
+
     @GetMapping("/cv-form")
     public String showFormCV(Model model) {
         CvData cvData = cvInitializationService.initilizeCvData();
